@@ -1,4 +1,6 @@
 # import module
+import os
+
 from flask import Flask, render_template, request, redirect, url_for, flash
 from datetime import date, datetime, timedelta
 
@@ -19,7 +21,8 @@ POST_IMG_WIDTH = 300
 # create the application
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = 'Secret key di Affitti Bari'
+# Read the secret key from the environment; fall back to a random key (sessions won't survive restarts)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or os.urandom(24)
 
 login_manager = LoginManager()
 login_manager.init_app(app)

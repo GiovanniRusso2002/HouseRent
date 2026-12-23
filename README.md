@@ -42,7 +42,21 @@ pip install Flask Flask-Login Pillow
 
 3. Ensure the database exists and has the required schema. This project uses `db/affitti.db`. If you don't have the DB file, you will need to create it and run the SQL schema (not included here). Check `db/` for a database file or ask the project owner for the schema.
 
-4. (Optional) Add sample images into `new_images/` or `static/` if you want to create sample announcements.
+4. Set the `SECRET_KEY` environment variable used by Flask to sign session cookies (use a long random value, e.g. generated with `python -c "import secrets; print(secrets.token_hex(32))"`):
+
+```powershell
+$env:SECRET_KEY="<your-random-secret>"
+```
+
+On Linux/macOS:
+
+```bash
+export SECRET_KEY="<your-random-secret>"
+```
+
+If `SECRET_KEY` is not set, the app generates a random key at startup, so login sessions are invalidated every time the app restarts.
+
+5. (Optional) Add sample images into `new_images/` or `static/` if you want to create sample announcements.
 
 Run the application
 1. From the project root run:
@@ -65,6 +79,6 @@ Default test credentials
 Notes, assumptions and caveats
 - The app stores images in the `static/` folder using generated filenames. Uploaded images are resized/cropped using Pillow.
 - The DAO modules use direct SQLite connections (`sqlite3.connect('db/affitti.db')`). Ensure `db/affitti.db` is present and readable by the app.
-- The app sets `app.config['SECRET_KEY']` in `app.py` with a hard-coded value. For production, move secrets to environment variables.
+- `app.config['SECRET_KEY']` is read from the `SECRET_KEY` environment variable. Always set it in production (e.g. in the PythonAnywhere WSGI/environment config); never commit the secret to the repository.
 - There is no automated migration or schema management; if you need to recreate the database, ask for the schema or export a working `affitti.db`.
 - This README assumes a local development run. The app was deployed previously on PythonAnywhere.
