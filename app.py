@@ -23,6 +23,8 @@ app = Flask(__name__)
 
 # Read the secret key from the environment; fall back to a random key (sessions won't survive restarts)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or os.urandom(24)
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -319,7 +321,7 @@ def new_visita():
 
     visita = request.form.to_dict()
 #Per non permettere all'utente di prenotare una fascia oraria passata nella stessa giornata viene negata la possibilità agli utenti di prenotare una visita il giorno stesso
-    if visita['data'] == '' or datetime.strptime(visita['data'], '%Y-%m-%d').date() <= date.today() or  datetime.strptime(visita['data'], '%Y-%m-%d').date() > date.today() + timedelta(days=7) :
+    if visita['data'] == '' or datetime.strptime(visita['data'], '%Y-%m-%d').date() <= date.today() or  datetime.strptime(visita['data'], '%Y-%m-%d').date() >= date.today() + timedelta(days=7) :
         app.logger.error('Data errata!')
         return redirect(url_for('single_annuncio', ID_annuncio=visita['ID_annuncio']))
         
