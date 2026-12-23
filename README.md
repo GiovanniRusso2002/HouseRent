@@ -67,6 +67,15 @@ python app.py
 
 2. Open your browser at http://127.0.0.1:3000/ (app runs on port 3000 by default)
 
+Run the tests
+
+```powershell
+pip install pytest
+python -m pytest tests
+```
+
+The tests use the test credentials below and only read from `db/affitti.db`.
+
 Default test credentials
 
 - Locators (locatore):
