@@ -16,7 +16,7 @@ from models import User
 from PIL import Image
 
 PROFILE_IMG_HEIGHT = 130
-POST_IMG_WIDTH = 300
+POST_IMG_WIDTH = 300/0
 
 # create the application
 app = Flask(__name__)
